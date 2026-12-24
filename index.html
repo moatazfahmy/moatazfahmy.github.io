@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moataz Fahmy's Home Page</title>
+<meta name="claude:search" content="Personal home page of Moataz Fahmy Hassan, a software engineer in Egypt. Tabs and Previous/Next buttons flip between about, experience, education, projects, skills, activities and contact pages, each with a picture and no scrolling. Styled like a 2010 Web 2.0 site: blue gradients, glossy buttons, rounded white box.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; padding: 20px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: #1d5480 radial-gradient(ellipse at 50% 0, #6db3e0 0, #2f79ad 45%, #174768 100%);
+  color: #333; font: 16px/1.5 "Lucida Grande", "Lucida Sans Unicode", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+#box {
+  width: 100%; max-width: 960px; height: 100%; max-height: 640px;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 1px solid #123a56; border-radius: 12px;
+  box-shadow: 0 6px 28px rgba(0,0,0,.5);
+}
+header {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap;
+  padding: 18px 26px 14px; background: linear-gradient(#fff, #dfe9f1);
+}
+h1 { margin: 0; font-size: 30px; line-height: 1.1; color: #1d5480; text-shadow: 0 1px 0 #fff; }
+header p { margin: 0; font-size: 15px; color: #4b5b67; text-shadow: 0 1px 0 #fff; }
+
+nav {
+  display: flex; flex-wrap: wrap;
+  background: linear-gradient(#5a5f64 0, #3b4045 50%, #24282c 50%, #30353a 100%);
+  border-top: 1px solid #777; border-bottom: 1px solid #111;
+}
+nav a {
+  flex: 1 1 auto; padding: 10px 8px; text-align: center; white-space: nowrap;
+  font-size: 14px; font-weight: bold; color: #fff; text-decoration: none; text-shadow: 0 -1px 0 #000;
+  border-right: 1px solid #1a1d20; box-shadow: inset 1px 0 0 rgba(255,255,255,.13);
+}
+nav a:hover { background: rgba(255,255,255,.14); }
+nav a[aria-current], .btn { background: linear-gradient(#4793c7 0, #2a75aa 50%, #1c6296 50%, #2673a8 100%); }
+
+main { flex: 1; min-height: 0; overflow: auto; }
+section { display: flow-root; padding: 1.6em 1.7em 1em; }
+/* Pictures: any shape works. */
+.pic {
+  float: left; width: 270px; height: auto; max-height: 330px; object-fit: cover; margin: 0 28px 10px 0; padding: 8px;
+  background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+.text { overflow: hidden; }
+h2 { margin: 0 0 .5em; padding-bottom: .3em; font-size: 1.55em; line-height: 1.2; color: #1d5480; border-bottom: 1px solid #ccd8e1; }
+h3 { margin: 0 0 .1em; font-size: 1.1em; }
+p { margin: 0 0 .7em; }
+ul { margin: 0; padding-left: 1.3em; }
+li { margin-bottom: .35em; }
+main a { color: #1267a3; }
+main a:hover { color: #c14a00; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5em .6em; text-align: left; vertical-align: top; border-bottom: 1px solid #d5dfe7; }
+tr:nth-child(odd) { background: #eff5f9; }
+th { white-space: nowrap; color: #1d5480; }
+
+footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 20px; font-size: 14px; color: #4b5b67;
+  background: linear-gradient(#f6f9fb, #dfe9f1); border-top: 1px solid #c3d0da;
+}
+.btn {
+  min-width: 112px; padding: 9px 16px; font: bold 14px/1.4 inherit; font-family: inherit; font-size: 14px; font-weight: bold;
+  color: #fff; text-shadow: 0 -1px 0 #0d3d61; cursor: pointer;
+  border: 1px solid #124a73; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 2px rgba(0,0,0,.3);
+}
+.btn:hover { filter: brightness(1.12); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid #ff9a1f; outline-offset: -3px; }
+
+@media (max-width: 760px) {
+  body { padding: 8px; }
+  #box { max-height: 900px; }
+  .pic { width: 200px; margin-right: 20px; }
+  nav a { flex: 1 0 25%; padding: 9px 2px; font-size: 13px; }
+}
+@media (max-width: 560px) {
+  header { padding: 10px 14px 8px; }
+  h1 { font-size: 24px; }
+  header p { font-size: 13px; }
+  section { padding: 1em 1em .4em; }
+  .pic { width: 120px; max-height: 130px; padding: 4px; margin: 0 14px 8px 0; }
+  .text { overflow: visible; }
+  h2 { border: 0; padding: 0; }
+  ul, table { clear: both; }
+  th, td { padding: .35em .4em; }
+  footer { padding: 7px 10px; }
+}
+@media (max-height: 480px) {
+  body { padding: 4px; }
+  header { padding: 5px 14px; }
+  h1 { font-size: 18px; }
+  nav a { flex: 1 1 auto; padding: 5px 4px; font-size: 13px; }
+  .pic { width: 130px; }
+  section { padding: .7em 1em 0; }
+  footer { padding: 4px 10px; }
+  .btn { padding: 4px 12px; }
+}
+</style>
+</head>
+<body>
+<div id="box">
+
+<header>
+<h1>Moataz Fahmy Hassan</h1>
+<p>Software Engineer, Egypt</p>
+</header>
+
+<nav aria-label="Pages">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#education">Education</a>
+<a href="#graduation-project">Job Platform</a>
+<a href="#machine-learning">ML Project</a>
+<a href="#skills">Skills</a>
+<a href="#activities">Activities</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<main>
+<section data-page="about">
+<img class="pic" src="images/about.png" alt="Picture for the About page">
+<div class="text">
+<h2>About Me</h2>
+<p>I am a software engineer and a Computer &amp; Communications Engineering graduate of Alexandria University. I build secure REST APIs and full-stack web applications from end to end.</p>
+<p>I built a task management system during my internship, and the employer dashboard for a 5-person graduation project powered by an AI recommendation engine.</p>
+</div>
+</section>
+
+<section data-page="experience" hidden>
+<img class="pic" src="images/experience.png" alt="Picture for the Experience page">
+<div class="text">
+<h2>Experience</h2>
+<h3>Silicon Mind</h3>
+<p><i>Software Engineering Intern, Alexandria, Egypt</i><br>July 2026 - August 2026</p>
+<p>I designed and built <a href="https://tasktrackio.xyz">TaskTrack</a>, a full-stack task management application (<a href="https://github.com/moatazfahmy/TaskTrack">source code</a>).</p>
+<ul>
+<li>Made with React, Node.js/Express and PostgreSQL. It has project management, Kanban boards, time tracking and task history.</li>
+<li>JWT authentication and authorization, input validation, centralized error handling and user-level data access controls.</li>
+<li>APIs documented with Swagger/OpenAPI and tested with Postman. Logging with Winston.</li>
+<li>Automated tests, and deployment to a Linux cloud server with Docker and Caddy over HTTPS.</li>
+<li>Agile teamwork with Jira, Git/GitHub and daily stand-up meetings.</li>
+</ul>
+</div>
+</section>
+
+<section data-page="education" hidden>
+<img class="pic" src="images/education.png" alt="Picture for the Education page">
+<div class="text">
+<h2>Education</h2>
+<h3>Alexandria University</h3>
+<p><i>Bachelor of Engineering in Computer &amp; Communications Engineering</i><br>October 2021 - July 2026</p>
+<p>GPA: 3.05 / 4.0</p>
+</div>
+</section>
+
+<section data-page="graduation-project" hidden>
+<img class="pic" src="images/project-jobs.png" alt="Picture for the Job Platform page">
+<div class="text">
+<h2>Graduation Project</h2>
+<h3><a href="https://c03ed8f1.seasonal-job-matching-platform-frontend.pages.dev/">Seasonal Job Matchmaking Platform</a></h3>
+<p><i>React 18, TypeScript, Vite, Tailwind CSS</i></p>
+<ul>
+<li>I developed the employer web dashboard, where employers post seasonal jobs and review candidates ranked by an AI recommendation engine.</li>
+<li>Authentication and session management, English/Arabic localization, form validation, and filtering and pagination of applications.</li>
+<li>Built in a 5-member agile team, with Jira for sprint planning and Postman for API testing.</li>
+</ul>
+</div>
+</section>
+
+<section data-page="machine-learning" hidden>
+<img class="pic" src="images/project-ml.png" alt="Picture for the ML Project page">
+<div class="text">
+<h2>Machine Learning</h2>
+<h3><a href="https://github.com/moatazfahmy/ML-Projects">Machine Learning Pipeline</a></h3>
+<p><i>Python, scikit-learn, Pandas, NumPy</i></p>
+<ul>
+<li>End-to-end pipeline on more than 159,000 samples, comparing Bagging, Boosting and Random Forest. Tuned Boosting reached 74% test accuracy and 0.741 weighted F1.</li>
+<li>KMeans and PCA written from scratch and benchmarked against scikit-learn. 2D PCA raised the silhouette score from 0.314 to 0.491.</li>
+</ul>
+</div>
+</section>
+
+<section data-page="skills" hidden>
+<img class="pic" src="images/skills.png" alt="Picture for the Skills page">
+<div class="text">
+<h2>Skills</h2>
+<table>
+<tr><th scope="row">Languages</th><td>JavaScript, TypeScript, Python, Java, SQL, C++</td></tr>
+<tr><th scope="row">Backend</th><td>Node.js, Express, Spring Boot, FastAPI, REST APIs, JWT, Sequelize</td></tr>
+<tr><th scope="row">Frontend</th><td>React, Vite, Tailwind CSS</td></tr>
+<tr><th scope="row">Databases</th><td>PostgreSQL, MySQL, MongoDB</td></tr>
+<tr><th scope="row">DevOps &amp; tools</th><td>Docker, Kubernetes, GitHub Actions, Linux, Git, Postman, Swagger, k6</td></tr>
+<tr><th scope="row">ML</th><td>scikit-learn, Pandas, NumPy, PyTorch, TensorFlow</td></tr>
+</table>
+</div>
+</section>
+
+<section data-page="activities" hidden>
+<img class="pic" src="images/activities.png" alt="Picture for the Activities page">
+<div class="text">
+<h2>Activities</h2>
+<ul>
+<li>ECPC 2023 competitor</li>
+<li>IEEE AlexSB React Bootcamp</li>
+<li>IEEE AlexSB Machine Learning Bootcamp</li>
+</ul>
+</div>
+</section>
+
+<section data-page="contact" hidden>
+<img class="pic" src="images/contact.png" alt="Picture for the Contact page">
+<div class="text">
+<h2>Contact</h2>
+<p>E-mail: <a href="mailto:motaz.fahmy.hassan@gmail.com">motaz.fahmy.hassan@gmail.com</a></p>
+<p>GitHub: <a href="https://github.com/moatazfahmy">github.com/moatazfahmy</a></p>
+<p>LinkedIn: <a href="https://www.linkedin.com/in/moataz-fahmy-hassan/">linkedin.com/in/moataz-fahmy-hassan</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<button class="btn" id="prev" type="button">&laquo; Previous</button>
+<span id="count" aria-live="polite"></span>
+<button class="btn" id="next" type="button">Next &raquo;</button>
+</footer>
+
+</div>
+<script>
+{
+  const main = document.querySelector('main');
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const tabs = [...document.querySelectorAll('nav a')];
+  let now = 0;
+
+  // Shrink the text a little on small screens so the page fits without scrolling.
+  const fit = () => {
+    let size = 16;
+    main.style.fontSize = size + 'px';
+    while (size > 12 && main.scrollHeight > main.clientHeight) {
+      size -= 0.5;
+      main.style.fontSize = size + 'px';
+    }
+  };
+
+  const show = i => {
+    now = i;
+    pages.forEach((p, k) => p.hidden = k !== i);
+    tabs.forEach((t, k) => k === i ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+    document.getElementById('count').textContent = `Page ${i + 1} of ${pages.length}`;
+    main.scrollTop = 0;
+    fit();
+  };
+
+  const fromHash = () => show(Math.max(0, pages.findIndex(p => '#' + p.dataset.page === location.hash)));
+  const go = step => {
+    const i = (now + step + pages.length) % pages.length;
+    show(i);
+    location.hash = pages[i].dataset.page;
+  };
+
+  tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+  });
+  addEventListener('hashchange', fromHash);
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  fromHash();
+}
+</script>
+</body>
+</html>
